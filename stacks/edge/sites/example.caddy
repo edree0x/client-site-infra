@@ -1,0 +1,6 @@
+# Example site snippet. new-site.sh writes one of these per site; the real ones
+# are gitignored because they carry client domains.
+client-a.example.com {
+	import common
+	reverse_proxy client-a-app:80
+}
