@@ -1,0 +1,36 @@
+# The fleet. This file is the single source of truth for every script here:
+# deploy, backup, restore, monitoring and the site checker all read it.
+#
+# Placeholders only. Replace name/domain with the real ones on the server that
+# holds the real .env files - never commit those.
+
+defaults:
+  stack: wordpress
+  db_engine: mariadb
+  backup_keep_daily: 7
+  backup_keep_weekly: 4
+
+sites:
+  - name: client-a
+    domain: client-a.example.com
+    stack: wordpress
+    db_engine: mariadb
+    files_volume: wp_data
+    enabled: true
+    notes: brochure site, contact form only
+
+  - name: client-b
+    domain: client-b.example.com
+    stack: node-postgres
+    db_engine: postgres
+    files_volume: ""
+    enabled: true
+    notes: small booking app
+
+  - name: client-c
+    domain: client-c.example.com
+    stack: wordpress
+    db_engine: mariadb
+    files_volume: wp_data
+    enabled: false
+    notes: placeholder - scaffolded by `make new-site`, not deployed yet

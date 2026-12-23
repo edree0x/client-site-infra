@@ -1,0 +1,27 @@
+# secrets and per-site state
+.env
+.env.*
+!.env.example
+!*.env.example
+!templates/site/.env.tmpl
+sites/*/.env
+sites/*/secrets/
+stacks/*/.env
+stacks/edge/sites/*.caddy
+!stacks/edge/sites/example.caddy
+
+# runtime output
+backups/
+*.sql
+*.sql.gz
+*.tar.gz
+*.log
+.restic-cache/
+monitoring/data/
+drill/
+
+# editors and OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
