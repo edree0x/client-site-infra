@@ -1,0 +1,35 @@
+# Uptime Kuma. Run on the same box as the sites (cheap), and rely on
+# scripts/check-sites.sh plus the backup dead-man's switch for the case where
+# the box itself is the thing that is down.
+#
+#   cd monitoring && docker compose -p monitoring up -d
+name: monitoring
+
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1.23.16
+    restart: unless-stopped
+    ports:
+      # Localhost only. Reach it through the edge or an SSH tunnel; do not put
+      # the dashboard on a public port.
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - kuma_data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "extra/healthcheck"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+volumes:
+  kuma_data:

@@ -1,0 +1,35 @@
+# The checks that must exist, per site, derived from sites.yaml.
+#
+# This file is the intent; Uptime Kuma holds the live monitors. scripts/monitors.sh
+# prints the same list in Uptime Kuma's import format so a rebuilt instance can be
+# repopulated in a minute instead of remembered.
+#
+# Every site gets, at minimum:
+#   - HTTP(S) check on /            interval 60s, retries 3, accept 2xx and 3xx
+#   - certificate expiry            interval 1h, alerts at 21 days and 7 days
+#   - one real-user path if the site has one (a login page, a booking page)
+#
+# Alerts: Telegram first (fast, on my phone), email second (the record).
+# Both are set up once per instance; see monitoring/README.md.
+
+notifications:
+  - type: telegram
+    when: [down, up, certificate-expiry]
+    repeat_every_minutes: 30
+  - type: smtp
+    when: [down, up]
+    repeat_every_minutes: 240
+
+defaults:
+  interval_seconds: 60
+  retries: 3
+  timeout_seconds: 20
+  accepted_status_codes: ["200-299", "300-399"]
+
+per_site:
+  - name: homepage
+    path: /
+  - name: certificate
+    check: tls_expiry
+    warn_days: 21
+    critical_days: 7
