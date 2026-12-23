@@ -59,7 +59,7 @@ The app container answers health checks inside its own container, so a broken ap
 | `docs/runbook.md` | What to do, in order, when something breaks. |
 | `docs/backup-and-restore.md` | Backup design, retention, restore procedure, drill. |
 | `docs/architecture.md` | Why it is built this way. |
-| `.github/workflows/validate.yml` | CI: parses every YAML file, `bash -n` and shellcheck on scripts, `docker compose config` on every stack. |
+| `scripts/lint.sh` | One command that checks the lot: `bash -n` on every script, YAML parses, every compose file validates, no secrets in tracked files. |
 
 ## Deploying a new site
 

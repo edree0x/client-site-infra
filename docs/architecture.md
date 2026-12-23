@@ -65,7 +65,7 @@ backup and the external check.
 - **No orchestration.** Nine sites on two boxes: compose is the right level of abstraction and the
   one I can debug at 2am.
 - **No CI/CD deploy pipeline.** Deploys are `make deploy` from a shell on the box. A pipeline would be
-  more moving parts than the change rate justifies. CI validates the repo instead.
+  more moving parts than the change rate justifies. `make lint` validates the repo instead.
 - **No multi-tenancy.** No per-client users, no control panel, no billing. Each client is a site I
   know by name.
 - **No secrets manager.** `.env` files with 600 permissions, values duplicated in a password manager.
